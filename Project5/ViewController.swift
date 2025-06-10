@@ -85,7 +85,11 @@ class ViewController: UITableViewController {
             errorMessage = "You can't spell that word from \(title!.lowercased())."
         }
         
-        let ac = UIAlertController(title: errorTitle, message: errorMessage, preferredStyle: .alert)
+        showErrorMessage(title: errorTitle, message: errorMessage)
+    }
+    
+    func showErrorMessage(title: String, message: String) {
+        let ac = UIAlertController(title: title, message: message, preferredStyle: .alert)
         ac.addAction(UIAlertAction(title: "OK", style: .default))
         present(ac, animated: true)
     }
